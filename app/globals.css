@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+/*
+ * Palet: merkezteknikservis.com.tr referans alındı — servis kırmızısı (#ca0700)
+ * + koyu bordo-siyah (#2b161b). Token adları (brand/accent) korunduğu için
+ * tüm sayfalar bu değerlerden otomatik beslenir.
+ */
+:root {
+  --background: #ffffff;
+  --foreground: #1c1416;
+  --surface: #f6f5f4;
+  --brand-50: #fff2f1;
+  --brand-100: #ffe1de;
+  --brand-200: #ffc7c1;
+  --brand-300: #ff9d93;
+  --brand-400: #f4594c;
+  --brand-500: #e3170a;
+  --brand-600: #ca0700;
+  --brand-700: #a30600;
+  --brand-800: #8f251f;
+  --brand-900: #2b161b;
+  --brand-950: #1a0e10;
+  --accent-400: #ff6a5e;
+  --accent-500: #e3170a;
+  --accent-600: #b80600;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+  --color-brand-950: var(--brand-950);
+  --color-accent-400: var(--accent-400);
+  --color-accent-500: var(--accent-500);
+  --color-accent-600: var(--accent-600);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-poppins);
+  --animate-marquee: marquee 40s linear infinite;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}

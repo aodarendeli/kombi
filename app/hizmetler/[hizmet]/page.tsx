@@ -1,0 +1,164 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { MapPin, CheckCircle2 } from "lucide-react";
+import { Container } from "@/components/ui/Container";
+import { PageHero } from "@/components/sections/PageHero";
+import { FaqSection } from "@/components/sections/FaqSection";
+import { CtaBanner } from "@/components/sections/CtaBanner";
+import { PhoneLink } from "@/components/layout/PhoneLink";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { serviceSchema, breadcrumbSchema, faqSchema } from "@/lib/seo/schema";
+import { getHizmetler, getHizmet } from "@/lib/data/hizmetler";
+import { getKonumlar } from "@/lib/data/konumlar";
+import { hizmetIkonu } from "@/lib/ui/hizmet-ikon";
+import { SITE_URL } from "@/lib/seo/config";
+
+type Props = { params: Promise<{ hizmet: string }> };
+
+export async function generateStaticParams() {
+  const hizmetler = await getHizmetler();
+  return hizmetler.map((h) => ({ hizmet: h.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { hizmet } = await params;
+  const h = await getHizmet(hizmet);
+  if (!h) return {};
+
+  const title = `${h.ad} – İstanbul ${h.ad} | Aynı Gün Garantili Servis`;
+  const description = `İstanbul geneli ${h.tekil}. ${h.ozet} Aynı gün servis, garantili işçilik. Hemen arayın.`;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: `/hizmetler/${hizmet}` },
+    openGraph: {
+      title,
+      description,
+      url: `${SITE_URL}/hizmetler/${hizmet}`,
+    },
+  };
+}
+
+export default async function HizmetDetayPage({ params }: Props) {
+  const { hizmet } = await params;
+  const [h, hizmetler, konumlar] = await Promise.all([
+    getHizmet(hizmet),
+    getHizmetler(),
+    getKonumlar(),
+  ]);
+  if (!h) notFound();
+
+  const oncelikliKonumlar = konumlar.filter((k) => k.tip !== "sehir" && k.oncelik);
+
+  const breadcrumbItems = [
+    { name: "Anasayfa", path: "/" },
+    { name: "Hizmetler", path: "/hizmetler" },
+    { name: h.ad, path: `/hizmetler/${h.slug}` },
+  ];
+
+  return (
+    <>
+      <JsonLd
+        data={[serviceSchema(h), breadcrumbSchema(breadcrumbItems), faqSchema(h.sss)]}
+      />
+
+      <PageHero
+        breadcrumbItems={breadcrumbItems}
+        icon={hizmetIkonu(h)}
+        gorsel={h.gorsel}
+        title={h.ad}
+        description={h.ozet}
+      >
+        <PhoneLink />
+      </PageHero>
+
+      <Container className="grid grid-cols-1 gap-12 pt-14 pb-16 sm:pt-20 lg:grid-cols-3">
+        <div className="space-y-4 lg:col-span-2">
+          {h.aciklama.map((p, i) => (
+            <p key={i} className="leading-relaxed text-slate-700">
+              {p}
+            </p>
+          ))}
+
+          <div className="mt-8 rounded-2xl border border-slate-200 p-6">
+            <h2 className="font-display text-lg font-bold text-slate-900">
+              {h.belirtiBasligi ?? "Sık Karşılaşılan Arızalar"}
+            </h2>
+            <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {h.yayginArizalar.map((a) => (
+                <li key={a} className="flex items-start gap-2 text-sm text-slate-700">
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-brand-500" aria-hidden="true" />
+                  {a}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="mt-8">
+            <h2 className="font-display text-lg font-bold text-slate-900">Nasıl Çalışıyoruz?</h2>
+            <ol className="mt-4 space-y-4">
+              {h.surec.map((s, i) => (
+                <li key={s.baslik} className="flex gap-4">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <p className="font-semibold text-slate-900">{s.baslik}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-slate-600">{s.aciklama}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+
+        <aside className="rounded-2xl border border-slate-200 p-6">
+          <h2 className="font-display text-base font-bold text-slate-900">
+            {h.ad} Verilen Bölgeler
+          </h2>
+          <ul className="mt-4 space-y-2">
+            {oncelikliKonumlar.map((k) => (
+              <li key={k.slug}>
+                <Link
+                  href={`/${h.slug}/${k.slug}`}
+                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700"
+                >
+                  <MapPin className="size-4 shrink-0 text-brand-500" aria-hidden="true" />
+                  {k.ad} {h.ad}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-6 border-t border-slate-100 pt-4">
+            <p className="text-sm font-semibold text-slate-900">İlgili Hizmetler</p>
+            <ul className="mt-2 space-y-1">
+              {hizmetler
+                .filter((other) => other.slug !== h.slug && other.kategori === h.kategori)
+                .map((other) => (
+                  <li key={other.slug}>
+                    <Link
+                      href={`/hizmetler/${other.slug}`}
+                      className="text-sm text-brand-600 hover:underline"
+                    >
+                      {other.ad}
+                    </Link>
+                  </li>
+                ))}
+              <li>
+                <Link href="/hizmetler" className="text-sm text-slate-500 hover:underline">
+                  Tüm hizmetler →
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </Container>
+
+      <FaqSection items={h.sss} />
+      <CtaBanner />
+    </>
+  );
+}
