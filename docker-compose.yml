@@ -1,7 +1,9 @@
+# Sunucuda imaj build EDİLMEZ — GitHub Actions (.github/workflows/deploy.yml)
+# build edip ghcr.io'ya yükler, sunucu sadece pull + up yapar.
+# Yerelde denemek için: docker build -t kombi:local . && docker run -p 3013:3013 kombi:local
 services:
   kombi:
-    build: .
-    image: kombi:latest
+    image: ghcr.io/aodarendeli/kombi:latest
     container_name: kombi
     restart: unless-stopped
     ports:
