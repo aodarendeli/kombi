@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.claude
+.env*
+*.tsbuildinfo
+next-env.d.ts
+docs
+README.md
+AGENTS.md
+CLAUDE.md
+Dockerfile
+docker-compose.yml

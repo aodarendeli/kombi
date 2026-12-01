@@ -8,7 +8,7 @@ export const isletme = {
   telefonHref: "+905550184029", // tel: linki için, boşluksuz
   whatsappNumara: "905550184029", // wa.me linki ülke kodu (90) + başında 0 olmadan bekliyor
   eposta: "info@eflteknikservis.com", // TODO — e-posta hesabı açıldığında doğrula
-  domain: "https://eflteknikservis.com",
+  domain: "https://eflteknikservis.com.tr",
   adres: {
     acikAdres: "Şirinevler Mahallesi, Mahmutbey 9. Sokak No: 40",
     ilce: "Bahçelievler",

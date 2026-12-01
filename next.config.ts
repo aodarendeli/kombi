@@ -13,6 +13,7 @@ const hizmetSluglari =
   "kombi-servisi|petek-temizligi|klima-servisi|klima-gaz-dolumu|klima-montaji";
 
 const nextConfig: NextConfig = {
+  output: "standalone", // Docker imajı için (bkz. Dockerfile)
   allowedDevOrigins: ["*.devtunnels.ms"],
   async redirects() {
     return Object.entries(kaldirilanMahalleler).map(([mahalle, ilce]) => ({
