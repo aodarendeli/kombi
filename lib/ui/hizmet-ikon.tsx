@@ -1,4 +1,4 @@
-import { Flame, Snowflake, Sparkles, Droplet, Wrench, type LucideIcon } from "lucide-react";
+import { Flame, Snowflake, Sparkles, Droplet, Wrench, ShieldCheck, Drill, type LucideIcon } from "lucide-react";
 import type { Hizmet } from "@/lib/data/hizmetler";
 
 const ikonlar: Record<Hizmet["ikon"], LucideIcon> = {
@@ -7,6 +7,8 @@ const ikonlar: Record<Hizmet["ikon"], LucideIcon> = {
   Sparkles,
   Droplet,
   Wrench,
+  ShieldCheck,
+  Drill,
 };
 
 export function hizmetIkonu(hizmet: Hizmet): LucideIcon {

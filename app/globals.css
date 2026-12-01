@@ -45,7 +45,6 @@
   --color-accent-600: var(--accent-600);
   --font-sans: var(--font-inter);
   --font-display: var(--font-poppins);
-  --animate-marquee: marquee 40s linear infinite;
 }
 
 body {
@@ -93,17 +92,7 @@ body {
   }
 }
 
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
   .nav-viewport {
     animation: none !important;
   }

@@ -2,6 +2,7 @@ import { isletme } from "@/lib/data/isletme";
 import { haritaUrl } from "@/lib/harita";
 import type { Hizmet } from "@/lib/data/hizmetler";
 import type { Konum } from "@/lib/data/konumlar";
+import type { BlogYazi, BlogKategori } from "@/lib/data/blog";
 import { SITE_URL } from "@/lib/seo/config";
 
 const LOCALBUSINESS_ID = `${SITE_URL}/#localbusiness`;
@@ -129,5 +130,26 @@ export function faqSchema(items: { soru: string; cevap: string }[]) {
         text: item.cevap,
       },
     })),
+  };
+}
+
+/** Blog yazısı — yayıncı ve yazar işletmenin Organization kaydına @id ile bağlanır. */
+export function blogPostingSchema(yazi: BlogYazi, kategori?: BlogKategori) {
+  const url = `${SITE_URL}/blog/${yazi.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    url,
+    headline: yazi.baslik,
+    description: yazi.ozet,
+    image: `${SITE_URL}${yazi.gorsel.src}`,
+    datePublished: yazi.yayinTarihi,
+    dateModified: yazi.guncellemeTarihi ?? yazi.yayinTarihi,
+    inLanguage: "tr-TR",
+    ...(kategori ? { articleSection: kategori.ad } : {}),
+    author: { "@id": ORGANIZATION_ID },
+    publisher: { "@id": ORGANIZATION_ID },
   };
 }

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { Container } from "@/components/ui/Container";
-import { getHizmetler } from "@/lib/data/hizmetler";
+import { getAnaHizmetler } from "@/lib/data/hizmetler";
 import { getIlceler } from "@/lib/data/konumlar";
 import { isletme } from "@/lib/data/isletme";
 
@@ -15,7 +15,7 @@ const bolgeListeleri = [
 ];
 
 export async function Footer() {
-  const [hizmetler, ilceler] = await Promise.all([getHizmetler(), getIlceler()]);
+  const [hizmetler, ilceler] = await Promise.all([getAnaHizmetler(), getIlceler()]);
 
   return (
     <footer className="bg-brand-950 pb-28 text-white/65">
@@ -78,6 +78,11 @@ export async function Footer() {
             <li>
               <Link href="/hizmet-bolgeleri" className="hover:text-white">
                 Hizmet Bölgeleri
+              </Link>
+            </li>
+            <li>
+              <Link href="/blog" className="hover:text-white">
+                Blog
               </Link>
             </li>
             <li>

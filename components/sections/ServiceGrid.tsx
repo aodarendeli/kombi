@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getHizmetler } from "@/lib/data/hizmetler";
@@ -8,7 +8,10 @@ import { hizmetIkonu } from "@/lib/ui/hizmet-ikon";
 import { cn } from "@/lib/utils";
 
 export async function ServiceGrid() {
-  const hizmetler = await getHizmetler();
+  const tumHizmetler = await getHizmetler();
+  // Alt hizmetler (gaz dolumu, montaj) ayrı kart değil; ana hizmet kartında kapsam olarak listelenir
+  const hizmetler = tumHizmetler.filter((h) => !h.ustHizmet);
+  const altHizmetler = (slug: string) => tumHizmetler.filter((h) => h.ustHizmet === slug);
 
   return (
     <section id="hizmetler" className="py-20 sm:py-28">
@@ -28,25 +31,25 @@ export async function ServiceGrid() {
           </Link>
         </div>
 
-        {/* Bento ızgara: ilk kart (ana hizmet) masaüstünde iki satır kaplar */}
-        <ul className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2">
+        <ul className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {hizmetler.map((h, i) => {
             const Icon = hizmetIkonu(h);
-            const buyuk = i === 0;
+            const buyuk = i === 0 && hizmetler.length % 2 === 1;
+            const kapsam = altHizmetler(h.slug);
             return (
-              <li key={h.slug} className={cn(buyuk && "sm:col-span-2 lg:col-span-1 lg:row-span-2")}>
+              <li key={h.slug} className={cn(buyuk && "sm:col-span-2 lg:col-span-1")}>
                 <Link
                   href={`/hizmetler/${h.slug}`}
                   className={cn(
                     "group relative isolate flex h-full flex-col justify-end overflow-hidden rounded-3xl bg-brand-950 p-6 text-white sm:p-7",
-                    buyuk ? "min-h-96 lg:min-h-full" : "min-h-72",
+                    "min-h-96 lg:min-h-112",
                   )}
                 >
                   <Image
                     src={h.gorsel.src}
                     alt={h.gorsel.alt}
                     fill
-                    sizes={buyuk ? "(min-width: 1024px) 33vw, (min-width: 640px) 100vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
+                    sizes={buyuk ? "(min-width: 1024px) 33vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
                     className="-z-20 object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                   <div
@@ -64,10 +67,23 @@ export async function ServiceGrid() {
                   <span className="flex size-11 items-center justify-center rounded-2xl bg-brand-600 shadow-lg shadow-brand-600/30">
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
-                  <h3 className={cn("mt-4 font-display font-bold", buyuk ? "text-2xl sm:text-3xl" : "text-xl")}>
+                  <h3 className="mt-4 font-display text-2xl font-bold">
                     {h.ad}
                   </h3>
                   <p className="mt-2 max-w-md text-sm leading-relaxed text-white/75">{h.ozet}</p>
+                  {kapsam.length > 0 && (
+                    <ul className="mt-4 flex flex-wrap gap-2" aria-label={`${h.ad} kapsamında`}>
+                      {kapsam.map((alt) => (
+                        <li
+                          key={alt.slug}
+                          className="inline-flex items-center gap-1 rounded-full bg-white/12 px-2.5 py-1 text-xs font-medium text-white/90 backdrop-blur-md"
+                        >
+                          <Check className="size-3 text-brand-300" aria-hidden="true" />
+                          {alt.ad}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </Link>
               </li>
             );

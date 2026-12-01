@@ -39,7 +39,7 @@ export function MobileMenu({ hizmetler }: { hizmetler: Hizmet[] }) {
             </Dialog.Close>
           </div>
 
-          <nav className="mt-6 flex flex-1 flex-col gap-1">
+          <nav className="mt-6 flex flex-1 flex-col gap-1 overflow-y-auto">
             <Link
               href="/"
               onClick={() => setOpen(false)}
@@ -50,22 +50,50 @@ export function MobileMenu({ hizmetler }: { hizmetler: Hizmet[] }) {
             <p className="mt-2 px-3 text-xs font-semibold uppercase tracking-wide text-slate-400">
               Hizmetler
             </p>
-            {hizmetler.map((h) => (
-              <Link
-                key={h.slug}
-                href={`/hizmetler/${h.slug}`}
-                onClick={() => setOpen(false)}
-                className="rounded-md px-3 py-2.5 text-base font-medium text-slate-700 hover:bg-slate-100"
-              >
-                {h.ad}
-              </Link>
-            ))}
+            {hizmetler
+              .filter((h) => !h.ustHizmet)
+              .map((h) => {
+                const altlar = hizmetler.filter((x) => x.ustHizmet === h.slug);
+                return (
+                  <div key={h.slug}>
+                    <Link
+                      href={`/hizmetler/${h.slug}`}
+                      onClick={() => setOpen(false)}
+                      className="block rounded-md px-3 py-2.5 text-base font-semibold text-slate-800 hover:bg-slate-100"
+                    >
+                      {h.ad}
+                    </Link>
+                    {altlar.length > 0 && (
+                      <ul className="mb-1 ml-5 border-l border-slate-200 pl-2">
+                        {altlar.map((alt) => (
+                          <li key={alt.slug}>
+                            <Link
+                              href={`/hizmetler/${alt.slug}`}
+                              onClick={() => setOpen(false)}
+                              className="block rounded-md px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-100 hover:text-brand-700"
+                            >
+                              {alt.ad}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                );
+              })}
             <Link
               href="/hizmet-bolgeleri"
               onClick={() => setOpen(false)}
               className="mt-2 rounded-md px-3 py-2.5 text-base font-medium text-slate-700 hover:bg-slate-100"
             >
               Hizmet Bölgeleri
+            </Link>
+            <Link
+              href="/blog"
+              onClick={() => setOpen(false)}
+              className="rounded-md px-3 py-2.5 text-base font-medium text-slate-700 hover:bg-slate-100"
+            >
+              Blog
             </Link>
             <Link
               href="/hakkimizda"

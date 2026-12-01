@@ -10,6 +10,7 @@ import { PhoneLink } from "@/components/layout/PhoneLink";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { serviceSchema, breadcrumbSchema, faqSchema } from "@/lib/seo/schema";
 import { getHizmetler, getHizmet } from "@/lib/data/hizmetler";
+import { getHizmetYazilari } from "@/lib/data/blog";
 import { getKonumlar, getIlceler } from "@/lib/data/konumlar";
 import { hizmetIkonu } from "@/lib/ui/hizmet-ikon";
 import { SITE_URL } from "@/lib/seo/config";
@@ -61,13 +62,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function HizmetDetayPage({ params }: Props) {
   const { hizmet } = await params;
-  const [h, hizmetler, konumlar, ilceler] = await Promise.all([
+  const [h, hizmetler, konumlar, ilceler, yazilar] = await Promise.all([
     getHizmet(hizmet),
     getHizmetler(),
     getKonumlar(),
     getIlceler(),
+    getHizmetYazilari(hizmet),
   ]);
   if (!h) notFound();
+
+  const ust = h.ustHizmet ? hizmetler.find((x) => x.slug === h.ustHizmet) : undefined;
+  const kapsam = hizmetler.filter((x) => x.ustHizmet === h.slug);
 
   const oncelikliKonumlar = konumlar.filter((k) => k.tip !== "sehir" && k.oncelik);
   const digerIlceler = ilceler.filter((k) => !k.oncelik);
@@ -75,6 +80,7 @@ export default async function HizmetDetayPage({ params }: Props) {
   const breadcrumbItems = [
     { name: "Anasayfa", path: "/" },
     { name: "Hizmetler", path: "/hizmetler" },
+    ...(ust ? [{ name: ust.ad, path: `/hizmetler/${ust.slug}` }] : []),
     { name: h.ad, path: `/hizmetler/${h.slug}` },
   ];
 
@@ -101,6 +107,49 @@ export default async function HizmetDetayPage({ params }: Props) {
               {p}
             </p>
           ))}
+
+          {ust && (
+            <p className="text-sm text-slate-600">
+              {h.ad},{" "}
+              <Link href={`/hizmetler/${ust.slug}`} className="font-semibold text-brand-600 hover:underline">
+                {ust.tekil}
+              </Link>{" "}
+              hizmetimizin bir parçasıdır; aynı ekip bakım ve arıza onarımını da üstlenir.
+            </p>
+          )}
+
+          {kapsam.length > 0 && (
+            <div className="mt-8">
+              <h2 className="font-display text-lg font-bold text-slate-900">
+                {h.ad} Kapsamındaki Hizmetler
+              </h2>
+              <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {kapsam.map((alt) => {
+                  const AltIcon = hizmetIkonu(alt);
+                  return (
+                    <li key={alt.slug}>
+                      <Link
+                        href={`/hizmetler/${alt.slug}`}
+                        className="group flex h-full items-start gap-3 rounded-2xl border border-slate-200 p-4 transition-colors hover:border-brand-300 hover:bg-brand-50/50"
+                      >
+                        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+                          <AltIcon className="size-5" aria-hidden="true" />
+                        </span>
+                        <span>
+                          <span className="block font-semibold text-slate-900 group-hover:text-brand-700">
+                            {alt.ad}
+                          </span>
+                          <span className="mt-0.5 block text-sm leading-snug text-slate-600">
+                            {alt.kisaOzet}
+                          </span>
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
 
           <div className="mt-8 rounded-2xl border border-slate-200 p-6">
             <h2 className="font-display text-lg font-bold text-slate-900">
@@ -197,6 +246,24 @@ export default async function HizmetDetayPage({ params }: Props) {
               </li>
             </ul>
           </div>
+
+          {yazilar.length > 0 && (
+            <div className="mt-6 border-t border-slate-100 pt-4">
+              <p className="text-sm font-semibold text-slate-900">Faydalı Yazılar</p>
+              <ul className="mt-2 space-y-2">
+                {yazilar.map((y) => (
+                  <li key={y.slug}>
+                    <Link
+                      href={`/blog/${y.slug}`}
+                      className="block text-sm leading-snug text-brand-600 hover:underline"
+                    >
+                      {y.baslik}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </aside>
       </Container>
 

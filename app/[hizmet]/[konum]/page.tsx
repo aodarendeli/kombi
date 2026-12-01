@@ -93,8 +93,10 @@ export default async function HizmetKonumPage({ params }: Props) {
   const hizmetParagrafi = h.aciklama.find(uygun) ?? h.aciklama[0];
   const sss = [...k.sss, ...h.sss.filter((s) => uygun(s.soru) && uygun(s.cevap)).slice(0, 2)];
 
+  const ust = h.ustHizmet ? hizmetler.find((x) => x.slug === h.ustHizmet) : undefined;
   const breadcrumbItems = [
     { name: "Anasayfa", path: "/" },
+    ...(ust ? [{ name: ust.ad, path: `/hizmetler/${ust.slug}` }] : []),
     { name: h.ad, path: `/hizmetler/${h.slug}` },
     { name: `${k.ad} ${h.ad}`, path: `/${h.slug}/${k.slug}` },
   ];

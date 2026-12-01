@@ -3,7 +3,10 @@ export type Hizmet = {
   ad: string;
   tekil: string; // "kombi servisi" gibi küçük harfli kullanım için
   kategori: "kombi" | "klima";
-  ikon: "Flame" | "Snowflake" | "Sparkles" | "Droplet" | "Wrench";
+  // Doluysa bu bir alt hizmettir (örn. gaz dolumu → klima-servisi): kendi sayfası
+  // ve yerel landing'leri olur ama menü/anasayfa/footer'da ayrı başlık olarak çıkmaz.
+  ustHizmet?: string;
+  ikon: "Flame" | "Snowflake" | "Sparkles" | "Droplet" | "Wrench" | "ShieldCheck" | "Drill";
   gorsel: { src: string; alt: string };
   ozet: string;
   kisaOzet: string; // menü gibi dar alanlar için 3-6 kelimelik açıklama
@@ -25,9 +28,9 @@ const hizmetler: Hizmet[] = [
       src: "/images/kombi-servisi.jpg",
       alt: "Teknisyenin pense ile kombi tesisat bağlantısını sıkması",
     },
-    kisaOzet: "Bakım, arıza tespiti ve onarım",
+    kisaOzet: "Bakım, arıza onarımı ve montaj",
     ozet:
-      "Kombi bakımı, arıza tespiti ve onarımı — tüm marka kombilerde aynı gün teknik servis.",
+      "Kombi bakımı, arıza onarımı ve montajı — tüm marka kombilerde aynı gün teknik servis.",
     aciklama: [
       "Kombiler kış aylarında en çok arızalanan ve en çabuk müdahale gerektiren cihazlardır. Isınma kesildiğinde ya da sıcak su gelmediğinde beklemek istemezsiniz — ekibimiz arıza bildiriminden sonra aynı gün içinde adresinize gelerek sorunu yerinde tespit eder.",
       "Yaygın kombi markalarının (Vaillant, Bosch, Baymak, Demirdöküm, Buderus, Ferroli, ECA ve diğerleri) bakım, onarım ve periyodik servisiyle ilgileniyoruz. Arıza tespiti ücretsizdir; onarıma yalnızca siz onay verdikten sonra başlanır.",
@@ -88,6 +91,223 @@ const hizmetler: Hizmet[] = [
         soru: "Yaptığınız işçilikte garanti var mı?",
         cevap:
           "Evet, yapılan onarım ve değişen parçalar garanti kapsamındadır. Garanti süresi ve kapsamı servis öncesi tarafınıza bildirilir.",
+      },
+    ],
+  },
+  {
+    slug: "kombi-bakimi",
+    ad: "Kombi Bakımı",
+    tekil: "kombi bakımı",
+    kategori: "kombi",
+    ustHizmet: "kombi-servisi",
+    ikon: "ShieldCheck",
+    gorsel: {
+      src: "/images/kombi-bakim-teknik-servis.jpg",
+      alt: "Eldivenli teknisyenin kapağı açılmış kombide sirkülasyon pompasını kontrol etmesi",
+    },
+    kisaOzet: "Yıllık periyodik bakım ve kontrol",
+    ozet:
+      "Yıllık periyodik kombi bakımı — yanma ayarı, eşanjör ve filtre temizliği, basınç ve güvenlik kontrolleri.",
+    aciklama: [
+      "Kombi bakımı, cihaz arızalanmadan önce yapılan koruyucu bir işlemdir. Bir yıl boyunca çalışan kombide brülör ve eşanjör yüzeyinde kurum ve kireç birikir, filtreler tıkanır, genleşme tankının ön basıncı düşer. Bunlar ilk etapta fark edilmez; ama verimi düşürür, gaz tüketimini artırır ve kışın ortasında beklenmedik arızalara zemin hazırlar.",
+      "Periyodik bakımda brülör ve yanma odası temizlenir, eşanjör kontrol edilir, su ve gaz filtreleri temizlenir. Gaz basıncı ile yanma ayarı ölçülerek cihaz değerlerine getirilir, genleşme tankı basıncı ve emniyet ventili kontrol edilir. Bacalı kombilerde baca çekişi, hermetik kombilerde ise atık gaz bağlantısı ayrıca kontrol edilir.",
+      "Bakımı ısınma sezonu başlamadan, yani eylül–ekim aylarında yaptırmanızı öneriyoruz. Bu dönemde randevu bulmak kolaydır ve olası bir sorun soğuklar başlamadan çözülür. Bakım sırasında değişmesi gereken bir parça görülürse önce size bilgi verilir; onayınız olmadan değişim yapılmaz.",
+    ],
+    belirtiBasligi: "Bakım Kapsamında Kontrol Edilenler",
+    yayginArizalar: [
+      "Brülör ve yanma odası temizliği",
+      "Eşanjör kontrolü ve gerekirse temizliği",
+      "Su ve gaz filtrelerinin temizliği",
+      "Gaz basıncı ve yanma ayarının ölçülmesi",
+      "Genleşme tankı ön basıncı ve emniyet ventili kontrolü",
+      "Baca / atık gaz bağlantısının güvenlik kontrolü",
+    ],
+    surec: [
+      {
+        baslik: "Randevu",
+        aciklama:
+          "Size uygun gün ve saati belirleyelim; bakım genellikle sezon öncesi planlı randevuyla yapılır.",
+      },
+      {
+        baslik: "Ön kontrol",
+        aciklama:
+          "Teknisyenimiz kombiyi çalışır durumda dinler, arıza geçmişini ve kullanım şikâyetlerinizi not alır.",
+      },
+      {
+        baslik: "Temizlik ve ayar",
+        aciklama:
+          "Brülör, eşanjör ve filtreler temizlenir; gaz basıncı, yanma ve tank basıncı cihaz değerlerine ayarlanır.",
+      },
+      {
+        baslik: "Test ve rapor",
+        aciklama:
+          "Kombi ısıtma ve sıcak su modlarında test edilir, yapılan işlemler ve dikkat edilmesi gerekenler size aktarılır.",
+      },
+    ],
+    sss: [
+      {
+        soru: "Kombi bakımı ne zaman yaptırılmalı?",
+        cevap:
+          "Yılda bir kez, ısınma sezonu başlamadan önce (eylül–ekim) yaptırılması önerilir. Kombiniz yoğun kullanılıyorsa veya eski bir modelse sezon ortasında ek kontrol de faydalı olabilir.",
+      },
+      {
+        soru: "Kombi bakımı ne kadar sürer?",
+        cevap:
+          "Standart bir periyodik bakım, cihazın durumuna göre yaklaşık 45 dakika ile 1,5 saat arasında tamamlanır.",
+      },
+      {
+        soru: "Bakım yaptırmazsam ne olur?",
+        cevap:
+          "Kombi çalışmaya devam eder ancak zamanla verimi düşer, gaz tüketimi artar ve arıza riski yükselir. Bakımsız cihazlarda yanma ayarının bozulması güvenlik açısından da risk oluşturur.",
+      },
+      {
+        soru: "Bakım petek temizliğini de kapsıyor mu?",
+        cevap:
+          "Hayır, kombi bakımı cihazın kendisiyle ilgilidir. Petek ve tesisat içindeki tortu için ayrı bir petek temizliği işlemi yapılır; ikisini aynı randevuda birlikte yaptırabilirsiniz.",
+      },
+    ],
+  },
+  {
+    slug: "kombi-ariza-onarimi",
+    ad: "Kombi Arıza Onarımı",
+    tekil: "kombi arıza onarımı",
+    kategori: "kombi",
+    ustHizmet: "kombi-servisi",
+    ikon: "Wrench",
+    gorsel: {
+      src: "/images/teknisyen-atolye.jpg",
+      alt: "Atölyede pompa bağlantısını onaran teknisyen",
+    },
+    kisaOzet: "Arıza tespiti, kod çözümü ve tamir",
+    ozet:
+      "Isıtmayan, sıcak su vermeyen veya arıza kodu gösteren kombilerde yerinde arıza tespiti ve onarım.",
+    aciklama: [
+      "Kombi arızaları genellikle en ihtiyaç duyulduğu anda, soğuk bir sabah ya da duş sırasında ortaya çıkar. Ekranda beliren bir arıza kodu, düşen basınç, ateşlemeyen brülör veya hiç ısınmayan petekler; her birinin arkasında farklı bir neden olabilir. Doğru onarımın ilk adımı arızanın gerçek kaynağını bulmaktır.",
+      "Teknisyenimiz adresinizde kombiyi test ederek arıza kodunu ve belirtileri değerlendirir; ateşleme elektrodu, iyonizasyon, sirkülasyon pompası, üç yollu vana, basınç sensörü, fan ve elektronik kart gibi parçaları tek tek kontrol eder. Arıza tespiti ücretsizdir ve onarım öncesinde size net fiyat bildirilir.",
+      "Onarımın büyük kısmı yerinde, aynı ziyarette tamamlanır. Değişmesi gereken parçalar için cihazınıza uygun yedek parça kullanılır; yapılan işçilik ve takılan parçalar garanti kapsamındadır. Kombi onarılmaya değmeyecek durumdaysa bunu açıkça söyler, değişim seçeneklerini birlikte değerlendiririz.",
+    ],
+    yayginArizalar: [
+      "Kombi arıza kodu veriyor (E01, F28, F1 vb.)",
+      "Kombi ateşlemiyor veya alev sönüyor",
+      "Basınç sürekli düşüyor ya da çok yükseliyor",
+      "Petekler ısınmıyor, sıcak su geliyor",
+      "Sıcak su geliyor ama ılık kalıyor",
+      "Kombiden su damlıyor veya ses geliyor",
+    ],
+    surec: [
+      {
+        baslik: "Arıza bildirimi",
+        aciklama:
+          "Ekrandaki arıza kodunu ve belirtileri telefonda paylaşın; teknisyen ihtimal dahilindeki parçalarla gelir.",
+      },
+      {
+        baslik: "Ücretsiz tespit",
+        aciklama:
+          "Kombi yerinde test edilir, arızanın kaynağı ölçümle belirlenir ve size anlaşılır şekilde açıklanır.",
+      },
+      {
+        baslik: "Fiyat onayı",
+        aciklama:
+          "Onarım ve parça için net fiyat sunulur; onayınız olmadan hiçbir işlem yapılmaz.",
+      },
+      {
+        baslik: "Onarım ve garanti",
+        aciklama:
+          "Arıza giderilir, kombi tüm modlarda test edilir; işçilik ve parçalar garanti kapsamına alınır.",
+      },
+    ],
+    sss: [
+      {
+        soru: "Kombi arıza kodu ne anlama geliyor?",
+        cevap:
+          "Her markanın kendi kod sistemi vardır; aynı kod farklı markalarda farklı arızayı gösterebilir. Kodu ve kombinizin markasını telefonda iletirseniz olası nedeni önceden söyleyebilir, gerekli parçayla gelebiliriz.",
+      },
+      {
+        soru: "Kombi arızası için aynı gün geliyor musunuz?",
+        cevap:
+          "Evet, hizmet bölgelerimizin çoğunda arıza bildirimlerine genellikle aynı gün içinde ulaşıyoruz. Kesin saati yoğunluğa göre telefonda netleştiriyoruz.",
+      },
+      {
+        soru: "Kombinin basıncı sürekli düşüyor, ne yapmalıyım?",
+        cevap:
+          "Basıncı doldurma musluğundan 1,5 bar civarına getirebilirsiniz; ancak kısa sürede tekrar düşüyorsa tesisatta, emniyet ventilinde ya da genleşme tankında sorun vardır ve kontrol edilmesi gerekir.",
+      },
+      {
+        soru: "Onarım mı yoksa yeni kombi mi daha mantıklı?",
+        cevap:
+          "Bunu cihazın yaşı, arızanın türü ve parça maliyetine göre birlikte değerlendiriyoruz. Onarım ekonomik değilse bunu açıkça belirtiriz; karar her zaman sizindir.",
+      },
+    ],
+  },
+  {
+    slug: "kombi-montaji",
+    ad: "Kombi Montajı",
+    tekil: "kombi montajı",
+    kategori: "kombi",
+    ustHizmet: "kombi-servisi",
+    ikon: "Drill",
+    gorsel: {
+      src: "/images/kazan-dairesi-tesisat.jpg",
+      alt: "Vanalı ve manometreli ısıtma tesisatı boru bağlantıları",
+    },
+    kisaOzet: "Yeni kombi kurulumu ve değişimi",
+    ozet:
+      "Yeni kombi montajı ve eski kombi değişimi — bağlantılar, baca, ilk çalıştırma ve test dahil eksiksiz kurulum.",
+    aciklama: [
+      "Kombi montajı yalnızca cihazı duvara asmaktan ibaret değildir. Gaz, su ve ısıtma hatlarının doğru bağlanması, baca veya hermetik atık gaz bağlantısının kurallara uygun yapılması ve cihazın ilk çalıştırmada doğru ayarlanması gerekir. Hatalı montaj; verim kaybına, su kaçaklarına ve en önemlisi güvenlik risklerine yol açar.",
+      "Eski kombinin değişiminde mevcut cihaz sökülür, tesisat bağlantıları yeni kombiye uyarlanır; gerekiyorsa tesisat temizlenerek yeni cihazın eski tortudan etkilenmesi önlenir. Evinizin büyüklüğüne ve kullanımınıza göre uygun kapasite ve tipte (yoğuşmalı, hermetik) kombi seçimi konusunda da yol gösteriyoruz.",
+      "Kombi değişimi ve yeni montajlar, doğalgaz dağıtım şirketinin (İstanbul'da İGDAŞ) proje ve gaz açma onay sürecine tabidir. Keşif sırasında evinizin durumunda hangi adımların gerektiğini net olarak anlatıyor, montaj sonrası cihazı tüm modlarda test ederek kullanımını size gösteriyoruz.",
+    ],
+    belirtiBasligi: "Kombi Değişimi Gerektiren Durumlar",
+    yayginArizalar: [
+      "Kombi 12–15 yaşını geçti, sık arıza yapıyor",
+      "Onarım maliyeti yeni cihaza yaklaşıyor",
+      "Gaz faturası yüksek, verimli bir kombiye geçmek istiyorsunuz",
+      "Bacalı kombiden hermetik/yoğuşmalı kombiye geçiş",
+      "Yeni taşındığınız veya tadilat yaptığınız evde kurulum",
+    ],
+    surec: [
+      {
+        baslik: "Keşif",
+        aciklama:
+          "Adresinizde mevcut tesisat, baca durumu ve ihtiyaç duyulan kapasite incelenir.",
+      },
+      {
+        baslik: "Teklif ve onay",
+        aciklama:
+          "Cihaz, montaj malzemesi ve işçilik için net teklif sunulur; gerekli onay süreci size anlatılır.",
+      },
+      {
+        baslik: "Montaj",
+        aciklama:
+          "Eski cihaz sökülür, yeni kombi gaz, su ve ısıtma hatlarına bağlanır, atık gaz bağlantısı yapılır.",
+      },
+      {
+        baslik: "İlk çalıştırma ve test",
+        aciklama:
+          "Kombi ayarlanır, ısıtma ve sıcak su modlarında test edilir, kullanımı size gösterilir.",
+      },
+    ],
+    sss: [
+      {
+        soru: "Kombi montajı ne kadar sürer?",
+        cevap:
+          "Mevcut tesisata kombi değişimi çoğunlukla yarım gün ile bir gün arasında tamamlanır. Yeni tesisat veya baca değişikliği gereken durumlarda süre keşif sonrası netleşir.",
+      },
+      {
+        soru: "Kombi değişimi için onay gerekiyor mu?",
+        cevap:
+          "Evet, kombi değişimi ve yeni montajlar doğalgaz dağıtım şirketinin proje ve gaz açma onayına tabidir. Keşifte evinizin durumu için hangi adımların gerektiğini açıkça anlatıyoruz.",
+      },
+      {
+        soru: "Kombimi kendim alsam montajını yapar mısınız?",
+        cevap:
+          "Evet, satın aldığınız kombinin montajını yapabiliriz. Uygun kapasite ve tip seçimi için almadan önce bize danışmanızı öneririz.",
+      },
+      {
+        soru: "Yoğuşmalı kombi gerçekten tasarruf sağlar mı?",
+        cevap:
+          "Yoğuşmalı kombiler atık gazdaki ısıyı geri kazandıkları için eski tip kombilere göre daha verimlidir; tasarruf miktarı evin yalıtımına ve kullanım alışkanlığına göre değişir.",
       },
     ],
   },
@@ -172,7 +392,7 @@ const hizmetler: Hizmet[] = [
       src: "/images/klima-servisi.jpg",
       alt: "Salon duvarına monte edilmiş split klima iç ünitesi",
     },
-    kisaOzet: "Bakım, arıza tespiti ve onarım",
+    kisaOzet: "Bakım, onarım, gaz dolumu ve montaj",
     ozet:
       "Klima montajı, bakımı, gaz dolumu ve arıza onarımı — split ve multi sistemlerde uzman servis.",
     aciklama: [
@@ -243,6 +463,7 @@ const hizmetler: Hizmet[] = [
     ad: "Klima Gaz Dolumu",
     tekil: "klima gaz dolumu",
     kategori: "klima",
+    ustHizmet: "klima-servisi",
     ikon: "Droplet",
     gorsel: {
       src: "/images/klima-gaz-dolumu.jpg",
@@ -311,6 +532,7 @@ const hizmetler: Hizmet[] = [
     ad: "Klima Montajı",
     tekil: "klima montajı",
     kategori: "klima",
+    ustHizmet: "klima-servisi",
     ikon: "Wrench",
     gorsel: {
       src: "/images/klima-montaji.jpg",
@@ -395,4 +617,10 @@ export async function getHizmet(slug: string): Promise<Hizmet | undefined> {
 export async function getHizmetlerByKategori(kategori: Hizmet["kategori"]): Promise<Hizmet[]> {
   const tumHizmetler = await getHizmetler();
   return tumHizmetler.filter((h) => h.kategori === kategori);
+}
+
+/** Menü, anasayfa ve footer'da başlık olarak gösterilen hizmetler (alt hizmetler hariç). */
+export async function getAnaHizmetler(): Promise<Hizmet[]> {
+  const tumHizmetler = await getHizmetler();
+  return tumHizmetler.filter((h) => !h.ustHizmet);
 }

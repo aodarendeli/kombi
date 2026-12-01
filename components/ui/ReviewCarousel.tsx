@@ -12,9 +12,17 @@ import { cn } from "@/lib/utils";
 export function ReviewCarousel({
   children,
   etiket,
+  ipucu = "Diğer yorumlar için kaydırın",
+  oncekiEtiket = "Önceki yorumlar",
+  sonrakiEtiket = "Sonraki yorumlar",
+  ekBaglanti,
 }: {
   children: React.ReactNode;
   etiket: string;
+  ipucu?: string;
+  oncekiEtiket?: string;
+  sonrakiEtiket?: string;
+  ekBaglanti?: React.ReactNode; // ok butonlarının yanında (örn. "Tümünü oku")
 }) {
   const listeRef = useRef<HTMLUListElement>(null);
   const [basta, setBasta] = useState(true);
@@ -61,13 +69,14 @@ export function ReviewCarousel({
       </ul>
 
       <div className="mt-6 flex items-center justify-between gap-4">
-        <p className="text-sm text-slate-500">Diğer yorumlar için kaydırın</p>
-        <div className="flex gap-2">
+        <p className="text-sm text-slate-500">{ipucu}</p>
+        <div className="flex items-center gap-2">
+          {ekBaglanti}
           <button
             type="button"
             onClick={() => kaydir(-1)}
             disabled={basta}
-            aria-label="Önceki yorumlar"
+            aria-label={oncekiEtiket}
             className={cn(butonSinifi)}
           >
             <ChevronLeft className="size-5" aria-hidden="true" />
@@ -76,7 +85,7 @@ export function ReviewCarousel({
             type="button"
             onClick={() => kaydir(1)}
             disabled={sonda}
-            aria-label="Sonraki yorumlar"
+            aria-label={sonrakiEtiket}
             className={cn(butonSinifi)}
           >
             <ChevronRight className="size-5" aria-hidden="true" />

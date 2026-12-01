@@ -29,6 +29,8 @@ const breadcrumbItems = [
 
 export default async function HizmetBolgeleriPage() {
   const [ilceler, hizmetler] = await Promise.all([getIlceler(), getHizmetler()]);
+  const anaHizmetler = hizmetler.filter((h) => !h.ustHizmet);
+  const altHizmetler = (slug: string) => hizmetler.filter((h) => h.ustHizmet === slug);
   const ayniGunSayisi = ilceler.filter((k) => !k.planliServis).length;
 
   return (
@@ -103,12 +105,12 @@ export default async function HizmetBolgeleriPage() {
                   </p>
                 )}
 
-                <ul className="mt-5 space-y-1 border-t border-slate-100 pt-4">
-                  {hizmetler.map((h) => (
+                <ul className="mt-5 space-y-2 border-t border-slate-100 pt-4">
+                  {anaHizmetler.map((h) => (
                     <li key={h.slug}>
                       <Link
                         href={`/${h.slug}/${k.slug}`}
-                        className="group flex items-center justify-between rounded-lg px-2 py-1.5 text-sm text-slate-700 hover:bg-brand-50 hover:text-brand-700"
+                        className="group flex items-center justify-between rounded-lg px-2 py-1.5 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700"
                       >
                         {k.ad} {h.ad}
                         <ArrowUpRight
@@ -116,6 +118,21 @@ export default async function HizmetBolgeleriPage() {
                           aria-hidden="true"
                         />
                       </Link>
+                      {altHizmetler(h.slug).length > 0 && (
+                        <ul className="mt-1 flex flex-wrap gap-1.5 px-2">
+                          {altHizmetler(h.slug).map((alt) => (
+                            <li key={alt.slug}>
+                              <Link
+                                href={`/${alt.slug}/${k.slug}`}
+                                title={`${k.ad} ${alt.ad}`}
+                                className="inline-flex rounded-full bg-surface px-2.5 py-1 text-xs text-slate-600 hover:bg-brand-50 hover:text-brand-700"
+                              >
+                                {alt.ad}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </li>
                   ))}
                 </ul>

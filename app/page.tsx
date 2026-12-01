@@ -3,13 +3,14 @@ import { TrustStrip } from "@/components/sections/TrustStrip";
 import { ServiceGrid } from "@/components/sections/ServiceGrid";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
-import { BrandMarquee } from "@/components/sections/BrandMarquee";
+import { BrandsSection } from "@/components/sections/BrandsSection";
 import { WhyUs } from "@/components/sections/WhyUs";
 import { ReviewsSection } from "@/components/sections/ReviewsSection";
 import { AppointmentSection } from "@/components/sections/AppointmentSection";
 import { ServiceAreas } from "@/components/sections/ServiceAreas";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { CtaBanner } from "@/components/sections/CtaBanner";
+import { BlogSection } from "@/components/sections/BlogSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqSchema } from "@/lib/seo/schema";
 import { isletme } from "@/lib/data/isletme";
@@ -51,10 +52,11 @@ export default function AnasayfaPage() {
       <ProcessSteps />
       <WhyUs />
       <ReviewsSection />
-      <BrandMarquee />
+      <BrandsSection />
       <ServiceAreas />
       <AppointmentSection />
       <FaqSection items={anasayfaSss} />
+      <BlogSection />
       <CtaBanner />
     </>
   );

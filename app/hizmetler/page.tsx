@@ -6,7 +6,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/seo/schema";
-import { getHizmetlerByKategori } from "@/lib/data/hizmetler";
+import { getHizmetlerByKategori, type Hizmet } from "@/lib/data/hizmetler";
 import { getKonumlar } from "@/lib/data/konumlar";
 import { isletme } from "@/lib/data/isletme";
 import { hizmetIkonu } from "@/lib/ui/hizmet-ikon";
@@ -35,7 +35,13 @@ export default async function HizmetlerPage() {
     getHizmetlerByKategori("klima"),
   ]);
   const oncelikliKonumlar = konumlar.filter((k) => k.tip !== "sehir" && k.oncelik);
-  const hizmetlerByKategori = { kombi: kombiHizmetleri, klima: klimaHizmetleri };
+  const tumHizmetler = [...kombiHizmetleri, ...klimaHizmetleri];
+  const anaOlanlar = (liste: Hizmet[]) => liste.filter((h) => !h.ustHizmet);
+  const hizmetlerByKategori = {
+    kombi: anaOlanlar(kombiHizmetleri),
+    klima: anaOlanlar(klimaHizmetleri),
+  };
+  const altHizmetler = (slug: string) => tumHizmetler.filter((h) => h.ustHizmet === slug);
 
   return (
     <>
@@ -54,6 +60,7 @@ export default async function HizmetlerPage() {
             <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-2">
               {hizmetlerByKategori[kat.key].map((h) => {
                 const Icon = hizmetIkonu(h);
+                const kapsam = altHizmetler(h.slug);
                 return (
                   <div key={h.slug} className="rounded-2xl border border-slate-200 p-6">
                     <span className="flex size-12 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
@@ -65,6 +72,27 @@ export default async function HizmetlerPage() {
                       </Link>
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-slate-600">{h.ozet}</p>
+
+                    {kapsam.length > 0 && (
+                      <>
+                        <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                          Kapsamındaki hizmetler
+                        </p>
+                        <ul className="mt-2 flex flex-wrap gap-2">
+                          {kapsam.map((alt) => (
+                            <li key={alt.slug}>
+                              <Link
+                                href={`/hizmetler/${alt.slug}`}
+                                className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700 hover:bg-brand-100"
+                              >
+                                {alt.ad}
+                                <ArrowRight className="size-3" aria-hidden="true" />
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
 
                     <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-slate-400">
                       Bölgeler
