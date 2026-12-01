@@ -14,6 +14,9 @@ const hizmetSluglari =
 
 const nextConfig: NextConfig = {
   output: "standalone", // Docker imajı için (bkz. Dockerfile)
+  // VPS (2 çekirdek) üzerinde ~280 hizmet×konum OG görseli paralel üretilirken
+  // varsayılan 60 sn sınırı aşılıyor; build'in tamamlanması için yükseltildi.
+  staticPageGenerationTimeout: 600,
   allowedDevOrigins: ["*.devtunnels.ms"],
   async redirects() {
     return Object.entries(kaldirilanMahalleler).map(([mahalle, ilce]) => ({
