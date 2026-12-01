@@ -5,6 +5,7 @@ import { AboutSection } from "@/components/sections/AboutSection";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { BrandMarquee } from "@/components/sections/BrandMarquee";
 import { WhyUs } from "@/components/sections/WhyUs";
+import { ReviewsSection } from "@/components/sections/ReviewsSection";
 import { AppointmentSection } from "@/components/sections/AppointmentSection";
 import { ServiceAreas } from "@/components/sections/ServiceAreas";
 import { FaqSection } from "@/components/sections/FaqSection";
@@ -17,7 +18,7 @@ const anasayfaSss = [
   {
     soru: "Hangi bölgelere kombi ve klima servisi veriyorsunuz?",
     cevap:
-      "Öncelikli olarak Bağcılar, Bahçelievler (Şirinevler, Yenibosna dahil), Bakırköy (Ataköy dahil) ve Küçükçekmece (Halkalı dahil) bölgelerinde yoğun ve aynı gün servis veriyoruz. Kapsama alanımız düzenli olarak genişliyor.",
+      "İstanbul Avrupa Yakası'nın 25 ilçesinin tamamına servis veriyoruz. Bahçelievler'deki servis merkezimize yakın ilçelerde genellikle aynı gün, Silivri, Çatalca, Arnavutköy ve Büyükçekmece gibi uzak ilçelerde ise randevulu olarak adresinize geliyoruz. Tüm ilçeleri Hizmet Bölgeleri sayfasında görebilirsiniz.",
   },
   {
     soru: "Arıza tespiti için ücret alıyor musunuz?",
@@ -49,6 +50,7 @@ export default function AnasayfaPage() {
       <AboutSection />
       <ProcessSteps />
       <WhyUs />
+      <ReviewsSection />
       <BrandMarquee />
       <ServiceAreas />
       <AppointmentSection />

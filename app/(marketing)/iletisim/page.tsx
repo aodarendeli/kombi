@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/sections/PageHero";
 import { AppointmentForm } from "@/components/sections/AppointmentForm";
+import { LocationMap } from "@/components/sections/LocationMap";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { localBusinessSchema, breadcrumbSchema } from "@/lib/seo/schema";
+import { breadcrumbSchema } from "@/lib/seo/schema";
 import { isletme } from "@/lib/data/isletme";
 import { getKonumlar } from "@/lib/data/konumlar";
 import { getHizmetler } from "@/lib/data/hizmetler";
 
 export const metadata: Metadata = {
-  title: "İletişim",
-  description: `${isletme.ad} iletişim bilgileri: telefon, adres ve çalışma saatleri. İstanbul geneli kombi ve klima servis talebi için hemen arayın.`,
+  title: "İletişim – Bahçelievler Servis Merkezi",
+  description: `${isletme.ad} iletişim: ${isletme.telefonGorunen}, ${isletme.adres.ilce}/${isletme.adres.il} adresi, çalışma saatleri ve yol tarifi. Kombi ve klima servis talebiniz için hemen arayın.`,
   alternates: { canonical: "/iletisim" },
 };
 
@@ -26,7 +28,7 @@ export default async function IletisimPage() {
 
   return (
     <>
-      <JsonLd data={[localBusinessSchema(), breadcrumbSchema(breadcrumbItems)]} />
+      <JsonLd data={breadcrumbSchema(breadcrumbItems)} />
 
       <PageHero
         breadcrumbItems={breadcrumbItems}
@@ -82,7 +84,8 @@ export default async function IletisimPage() {
                 <div>
                   <p className="text-sm font-semibold text-slate-900">Adres</p>
                   <p className="text-sm text-slate-600">
-                    {isletme.adres.acikAdres}, {isletme.adres.ilce}/{isletme.adres.il}
+                    {isletme.adres.acikAdres}, {isletme.adres.postaKodu} {isletme.adres.ilce}/
+                    {isletme.adres.il}
                   </p>
                 </div>
               </li>
@@ -116,9 +119,17 @@ export default async function IletisimPage() {
                 </li>
               ))}
             </ul>
+            <Link
+              href="/hizmet-bolgeleri"
+              className="mt-4 inline-block text-sm font-semibold text-brand-600 hover:underline"
+            >
+              Tüm hizmet bölgeleri →
+            </Link>
           </div>
         </div>
       </Container>
+
+      <LocationMap />
     </>
   );
 }

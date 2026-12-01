@@ -61,9 +61,16 @@ export function MobileMenu({ hizmetler }: { hizmetler: Hizmet[] }) {
               </Link>
             ))}
             <Link
-              href="/hakkimizda"
+              href="/hizmet-bolgeleri"
               onClick={() => setOpen(false)}
               className="mt-2 rounded-md px-3 py-2.5 text-base font-medium text-slate-700 hover:bg-slate-100"
+            >
+              Hizmet Bölgeleri
+            </Link>
+            <Link
+              href="/hakkimizda"
+              onClick={() => setOpen(false)}
+              className="rounded-md px-3 py-2.5 text-base font-medium text-slate-700 hover:bg-slate-100"
             >
               Hakkımızda
             </Link>

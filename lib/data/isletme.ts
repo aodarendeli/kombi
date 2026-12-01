@@ -1,4 +1,4 @@
-// TODO: Adres, konum, sosyal medya ve kuruluş yılı alanları hâlâ placeholder.
+// TODO: Sosyal medya ve Google İşletme Profili linki kullanıcıdan gelecek; kuruluş yılı geçici.
 // JSON-LD ve sayfa içeriği bu dosyadan beslenir — NAP (isim/adres/telefon)
 // burada, sitede ve Google İşletme Profili'nde birebir aynı olmalı.
 export const isletme = {
@@ -10,15 +10,16 @@ export const isletme = {
   eposta: "info@eflteknikservis.com", // TODO — e-posta hesabı açıldığında doğrula
   domain: "https://eflteknikservis.com",
   adres: {
-    acikAdres: "TODO Mahalle, TODO Sokak No: 0", // TODO
+    acikAdres: "Şirinevler Mahallesi, Mahmutbey 9. Sokak No: 40",
     ilce: "Bahçelievler",
     il: "İstanbul",
-    postaKodu: "34180", // TODO
+    postaKodu: "34188",
   },
   geo: {
-    // TODO — gerçek konum koordinatları (Google Maps'ten alınabilir)
-    latitude: 41.0,
-    longitude: 28.86,
+    // Mahmutbey 9. Sk. No:40 — Google Haritalar'ın adres için döndürdüğü nokta.
+    // Google İşletme Profili açılınca oradaki pin ile birebir aynı olmalı.
+    latitude: 40.99859,
+    longitude: 28.84574,
   },
   calismaSaatleri: {
     metin: "Her gün 08:00 – 22:00",
@@ -39,5 +40,5 @@ export const isletme = {
     facebook: "", // TODO
   },
   googleIsletmeProfiliUrl: "", // TODO — Google İşletme Profili linki
-  kurulusYili: 2015, // TODO
+  kurulusYili: 2015, // GEÇİCİ — kullanıcı onayıyla; gerçek kuruluş yılıyla değiştirin (sitede "X+ yıl" olarak görünür)
 } as const;

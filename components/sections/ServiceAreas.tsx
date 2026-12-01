@@ -1,53 +1,77 @@
 import Link from "next/link";
-import { MapPin, ArrowUpRight } from "lucide-react";
+import { MapPin, ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { getKonumlar } from "@/lib/data/konumlar";
+import { getIlceler } from "@/lib/data/konumlar";
+import { cn } from "@/lib/utils";
 
 export async function ServiceAreas() {
-  const konumlar = await getKonumlar();
-  const oncelikliKonumlar = konumlar.filter((k) => k.tip !== "sehir" && k.oncelik);
+  const ilceler = await getIlceler();
+  const ayniGunSayisi = ilceler.filter((k) => !k.planliServis).length;
 
   return (
     <section className="py-20 sm:py-28">
       <Container className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+        <div className="lg:col-span-4">
           <SectionHeading
             etiket="Hizmet Bölgeleri"
             baslik="Nerelerde Hizmet Veriyoruz?"
-            aciklama="İstanbul Avrupa Yakası'nda öncelikli olarak aşağıdaki bölgelerde yoğun ve aynı gün servis veriyoruz. Kapsama alanımız düzenli olarak genişliyor."
+            aciklama={`İstanbul Avrupa Yakası'nın ${ilceler.length} ilçesinin tamamında kombi ve klima servisi veriyoruz. İlçenizi seçerek bölgenize özel servis sayfasına ulaşabilirsiniz.`}
           />
-          <div className="mt-8 flex items-center gap-4 rounded-3xl bg-brand-50 p-5 ring-1 ring-brand-100">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-brand-600 text-white">
-              <MapPin className="size-6" aria-hidden="true" />
-            </span>
-            <p className="text-sm leading-relaxed text-slate-700">
-              Bölgeniz listede yok mu? Arayın; yakın ilçelere de planlı servis
-              veriyoruz.
-            </p>
-          </div>
+
+          <ul className="mt-8 space-y-3 rounded-3xl bg-brand-50 p-5 text-sm text-slate-700 ring-1 ring-brand-100">
+            <li className="flex items-center gap-3">
+              <span aria-hidden="true" className="size-2.5 shrink-0 rounded-full bg-emerald-500" />
+              <span>
+                <strong className="font-semibold text-slate-900">{ayniGunSayisi} ilçede</strong>{" "}
+                genellikle aynı gün servis
+              </span>
+            </li>
+            <li className="flex items-center gap-3">
+              <span aria-hidden="true" className="size-2.5 shrink-0 rounded-full bg-amber-500" />
+              <span>
+                <strong className="font-semibold text-slate-900">
+                  {ilceler.length - ayniGunSayisi} uzak ilçede
+                </strong>{" "}
+                randevulu servis
+              </span>
+            </li>
+          </ul>
+
+          <Link
+            href="/hizmet-bolgeleri"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-900 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-950"
+          >
+            Bölgelere göre tüm hizmetler
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
         </div>
 
-        <ul className="grid grid-cols-1 gap-3 self-start sm:grid-cols-2 lg:col-span-7">
-          {oncelikliKonumlar.map((k) => (
+        <ul className="grid grid-cols-2 gap-2.5 self-start sm:grid-cols-3 lg:col-span-8">
+          {ilceler.map((k) => (
             <li key={k.slug}>
               <Link
                 href={`/kombi-servisi/${k.slug}`}
-                className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-4 transition-all hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-lg hover:shadow-brand-950/5"
+                title={`${k.ad} Kombi ve Klima Servisi`}
+                className="group flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-3 transition-all hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-lg hover:shadow-brand-950/5"
               >
-                <span className="flex items-center gap-3">
-                  <MapPin className="size-4 shrink-0 text-brand-600" aria-hidden="true" />
-                  <span>
-                    <span className="block font-display text-sm font-semibold text-slate-900">
-                      {k.ad}
-                    </span>
-                    <span className="block text-xs text-slate-500">Kombi ve klima servisi</span>
-                  </span>
-                </span>
-                <ArrowUpRight
-                  className="size-4 shrink-0 text-slate-300 transition-colors group-hover:text-brand-600"
+                <MapPin
+                  className="size-4 shrink-0 text-brand-600 transition-transform group-hover:scale-110"
                   aria-hidden="true"
                 />
+                <span className="min-w-0 flex-1 truncate font-display text-sm font-semibold text-slate-800 group-hover:text-brand-700">
+                  {k.ad}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "size-2 shrink-0 rounded-full",
+                    k.planliServis ? "bg-amber-500" : "bg-emerald-500",
+                  )}
+                />
+                <span className="sr-only">
+                  {k.planliServis ? "(randevulu servis)" : "(aynı gün servis)"}
+                </span>
               </Link>
             </li>
           ))}

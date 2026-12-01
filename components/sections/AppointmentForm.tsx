@@ -14,7 +14,10 @@ export function AppointmentForm({
   konumlar: Konum[];
 }) {
   const [gonderildi, setGonderildi] = useState(false);
-  const oncelikliKonumlar = konumlar.filter((k) => k.tip !== "sehir" && k.oncelik);
+  // Tüm ilçeler, Türkçe alfabetik sırada (şehir kaydı "İstanbul" hariç)
+  const ilceler = konumlar
+    .filter((k) => k.tip === "ilce")
+    .sort((a, b) => a.ad.localeCompare(b.ad, "tr"));
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -131,7 +134,7 @@ export function AppointmentForm({
           <option value="" disabled>
             Bölge seçin
           </option>
-          {oncelikliKonumlar.map((k) => (
+          {ilceler.map((k) => (
             <option key={k.slug} value={k.ad}>
               {k.ad}
             </option>

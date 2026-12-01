@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { organizationSchema, websiteSchema, localBusinessSchema } from "@/lib/seo/schema";
 import { isletme } from "@/lib/data/isletme";
 import { SITE_URL } from "@/lib/seo/config";
+import { getIlceler } from "@/lib/data/konumlar";
 
 // Türkçe karakterler (ğ, ş, ı, İ) latin-ext alt kümesinde — eksik olursa
 // fallback font'a düşer ve layout kayması (CLS) oluşur.
@@ -72,11 +73,15 @@ export const viewport: Viewport = {
   themeColor: "#2b161b",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const ilceler = await getIlceler();
+
   return (
     <html lang="tr" className={`${inter.variable} ${poppins.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <JsonLd data={[organizationSchema(), websiteSchema(), localBusinessSchema()]} />
+        <JsonLd
+          data={[organizationSchema(), websiteSchema(), localBusinessSchema(ilceler.map((k) => k.ad))]}
+        />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

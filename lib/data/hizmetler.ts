@@ -6,6 +6,7 @@ export type Hizmet = {
   ikon: "Flame" | "Snowflake" | "Sparkles" | "Droplet" | "Wrench";
   gorsel: { src: string; alt: string };
   ozet: string;
+  kisaOzet: string; // menü gibi dar alanlar için 3-6 kelimelik açıklama
   aciklama: string[];
   belirtiBasligi?: string; // varsayılan: "Sık Karşılaşılan Arızalar"
   yayginArizalar: string[];
@@ -24,6 +25,7 @@ const hizmetler: Hizmet[] = [
       src: "/images/kombi-servisi.jpg",
       alt: "Teknisyenin pense ile kombi tesisat bağlantısını sıkması",
     },
+    kisaOzet: "Bakım, arıza tespiti ve onarım",
     ozet:
       "Kombi bakımı, arıza tespiti ve onarımı — tüm marka kombilerde aynı gün teknik servis.",
     aciklama: [
@@ -99,6 +101,7 @@ const hizmetler: Hizmet[] = [
       src: "/images/petek-temizligi.jpg",
       alt: "Pencere altındaki döküm petek (radyatör)",
     },
+    kisaOzet: "Makineli petek ve tesisat temizliği",
     ozet:
       "Kalorifer peteklerinde biriken kireç, pas ve çamurun temizlenmesi — ısınma verimini artırır, gaz faturasını düşürür.",
     aciklama: [
@@ -169,6 +172,7 @@ const hizmetler: Hizmet[] = [
       src: "/images/klima-servisi.jpg",
       alt: "Salon duvarına monte edilmiş split klima iç ünitesi",
     },
+    kisaOzet: "Bakım, arıza tespiti ve onarım",
     ozet:
       "Klima montajı, bakımı, gaz dolumu ve arıza onarımı — split ve multi sistemlerde uzman servis.",
     aciklama: [
@@ -244,6 +248,7 @@ const hizmetler: Hizmet[] = [
       src: "/images/klima-gaz-dolumu.jpg",
       alt: "Manometreli gaz vanası ve kırmızı servis anahtarı",
     },
+    kisaOzet: "Kaçak testi ve doğru gaz dolumu",
     ozet:
       "Klima soğutmuyor veya yetersiz soğutuyorsa kaçak kontrolü ve cihaza uygun gaz (R32, R410A vb.) dolumu.",
     aciklama: [
@@ -311,6 +316,7 @@ const hizmetler: Hizmet[] = [
       src: "/images/klima-montaji.jpg",
       alt: "Bina cephesine monte edilmiş klima dış üniteleri",
     },
+    kisaOzet: "İç/dış ünite kurulumu, vakumlama",
     ozet:
       "Yeni klima montajı — iç/dış ünite yerleşimi, sıva altı veya sıva üstü boru hattı ve vakumlama dahil eksiksiz kurulum.",
     aciklama: [

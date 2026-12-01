@@ -10,9 +10,11 @@ import { PhoneLink } from "@/components/layout/PhoneLink";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { serviceSchema, breadcrumbSchema, faqSchema } from "@/lib/seo/schema";
 import { getHizmetler, getHizmet } from "@/lib/data/hizmetler";
-import { getKonumlar } from "@/lib/data/konumlar";
+import { getKonumlar, getIlceler } from "@/lib/data/konumlar";
 import { hizmetIkonu } from "@/lib/ui/hizmet-ikon";
 import { SITE_URL } from "@/lib/seo/config";
+import { sigdir, TITLE_MAX, DESCRIPTION_MAX } from "@/lib/seo/metin";
+import { isletme } from "@/lib/data/isletme";
 
 type Props = { params: Promise<{ hizmet: string }> };
 
@@ -23,14 +25,30 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { hizmet } = await params;
-  const h = await getHizmet(hizmet);
+  const [h, ilceler] = await Promise.all([getHizmet(hizmet), getIlceler()]);
   if (!h) return {};
 
-  const title = `${h.ad} – İstanbul ${h.ad} | Aynı Gün Garantili Servis`;
-  const description = `İstanbul geneli ${h.tekil}. ${h.ozet} Aynı gün servis, garantili işçilik. Hemen arayın.`;
+  // Genel hizmet sayfası hizmetin kapsamını hedefler; "İstanbul {hizmet}"
+  // başlığı /{hizmet}/istanbul sayfasında — ikisi aynı sorguda yarışmasın.
+  const title = sigdir(
+    [
+      `${h.ad}: ${h.kisaOzet} | ${isletme.ad}`,
+      `${h.ad} – ${h.kisaOzet}`,
+      `${h.ad} | ${isletme.ad}`,
+    ],
+    TITLE_MAX,
+  );
+  const ozet = h.kisaOzet.toLocaleLowerCase("tr");
+  const description = sigdir(
+    [
+      `İstanbul ${h.tekil}: ${ozet}. Avrupa Yakası'nın ${ilceler.length} ilçesinde aynı gün yerinde servis, ücretsiz arıza tespiti ve garantili işçilik.`,
+      `İstanbul ${h.tekil}: ${ozet}. ${ilceler.length} ilçede aynı gün yerinde servis, ücretsiz arıza tespiti ve garantili işçilik.`,
+    ],
+    DESCRIPTION_MAX,
+  );
 
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: `/hizmetler/${hizmet}` },
     openGraph: {
@@ -43,14 +61,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function HizmetDetayPage({ params }: Props) {
   const { hizmet } = await params;
-  const [h, hizmetler, konumlar] = await Promise.all([
+  const [h, hizmetler, konumlar, ilceler] = await Promise.all([
     getHizmet(hizmet),
     getHizmetler(),
     getKonumlar(),
+    getIlceler(),
   ]);
   if (!h) notFound();
 
   const oncelikliKonumlar = konumlar.filter((k) => k.tip !== "sehir" && k.oncelik);
+  const digerIlceler = ilceler.filter((k) => !k.oncelik);
 
   const breadcrumbItems = [
     { name: "Anasayfa", path: "/" },
@@ -131,6 +151,29 @@ export default async function HizmetDetayPage({ params }: Props) {
               </li>
             ))}
           </ul>
+
+          <div className="mt-6 border-t border-slate-100 pt-4">
+            <p className="text-sm font-semibold text-slate-900">Diğer İlçelerde {h.ad}</p>
+            <ul className="mt-3 flex flex-wrap gap-1.5">
+              {digerIlceler.map((k) => (
+                <li key={k.slug}>
+                  <Link
+                    href={`/${h.slug}/${k.slug}`}
+                    title={`${k.ad} ${h.ad}`}
+                    className="inline-flex rounded-full bg-surface px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-brand-50 hover:text-brand-700"
+                  >
+                    {k.ad}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/hizmet-bolgeleri"
+              className="mt-3 inline-block text-sm font-semibold text-brand-600 hover:underline"
+            >
+              Tüm hizmet bölgeleri →
+            </Link>
+          </div>
 
           <div className="mt-6 border-t border-slate-100 pt-4">
             <p className="text-sm font-semibold text-slate-900">İlgili Hizmetler</p>

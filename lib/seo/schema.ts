@@ -1,14 +1,17 @@
 import { isletme } from "@/lib/data/isletme";
+import { haritaUrl } from "@/lib/harita";
 import type { Hizmet } from "@/lib/data/hizmetler";
 import type { Konum } from "@/lib/data/konumlar";
 import { SITE_URL } from "@/lib/seo/config";
 
 const LOCALBUSINESS_ID = `${SITE_URL}/#localbusiness`;
+const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 
 export function organizationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": ORGANIZATION_ID,
     name: isletme.ad,
     url: SITE_URL,
     logo: `${SITE_URL}/logo.png`,
@@ -34,9 +37,12 @@ export function websiteSchema() {
   };
 }
 
-export function localBusinessSchema(konum?: Konum) {
-  const alanAdi = konum && konum.tip !== "sehir" ? konum.ad : isletme.adres.il;
-  const alanTipi = konum?.tip === "ilce" || konum?.tip === "mahalle" ? "Place" : "City";
+/**
+ * İşletmenin tek LocalBusiness kaydı — yalnızca kök layout'ta bir kez basılır.
+ * Sayfalar işletmeye `Service.provider` üzerinden @id ile bağlanır; ikinci bir
+ * kopya (farklı areaServed ile) aynı @id için çelişkili veri üretir.
+ */
+export function localBusinessSchema(ilceAdlari: string[]) {
 
   return {
     "@context": "https://schema.org",
@@ -60,7 +66,12 @@ export function localBusinessSchema(konum?: Konum) {
       latitude: isletme.geo.latitude,
       longitude: isletme.geo.longitude,
     },
-    areaServed: [{ "@type": alanTipi, name: alanAdi }],
+    hasMap: haritaUrl(),
+    parentOrganization: { "@id": ORGANIZATION_ID },
+    areaServed: ilceAdlari.map((ad) => ({
+      "@type": "AdministrativeArea",
+      name: `${ad}, ${isletme.adres.il}`,
+    })),
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -73,7 +84,7 @@ export function localBusinessSchema(konum?: Konum) {
 }
 
 export function serviceSchema(hizmet: Hizmet, konum?: Konum) {
-  const alan = konum && konum.tip !== "sehir" ? konum.ad : isletme.adres.il;
+  const ilce = konum && konum.tip !== "sehir" ? konum : undefined;
   const url = konum
     ? `${SITE_URL}/${hizmet.slug}/${konum.slug}`
     : `${SITE_URL}/hizmetler/${hizmet.slug}`;
@@ -81,9 +92,12 @@ export function serviceSchema(hizmet: Hizmet, konum?: Konum) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
+    name: `${ilce ? ilce.ad : isletme.adres.il} ${hizmet.ad}`,
     serviceType: hizmet.ad,
     provider: { "@id": LOCALBUSINESS_ID },
-    areaServed: { "@type": "Place", name: alan },
+    areaServed: ilce
+      ? { "@type": "AdministrativeArea", name: `${ilce.ad}, ${isletme.adres.il}` }
+      : { "@type": "City", name: isletme.adres.il },
     description: hizmet.ozet,
     image: `${SITE_URL}${hizmet.gorsel.src}`,
     url,
