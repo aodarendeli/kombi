@@ -14,7 +14,7 @@ export async function generateStaticParams() {
 export default async function OpengraphImage({ params }: { params: Promise<{ yazi: string }> }) {
   const { yazi } = await params;
   const y = await getBlogYazisi(yazi);
-  if (!y) return ogKartiOlustur({ baslik: "Kombi ve Klima Blogu" });
+  if (!y) return ogKartiOlustur({ baslik: "Blog ve Haberler" });
 
   return ogKartiOlustur({
     baslik: y.seoBaslik ?? y.baslik,

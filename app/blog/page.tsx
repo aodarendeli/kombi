@@ -9,7 +9,7 @@ import { getBlogKategorileri, getBlogYazilari } from "@/lib/data/blog";
 import { SITE_URL } from "@/lib/seo/config";
 import { isletme } from "@/lib/data/isletme";
 
-const title = `Kombi ve Klima Blogu: Bakım ve Tasarruf | ${isletme.ad}`;
+const title = `Blog ve Haberler: Kombi ve Klima Rehberi | ${isletme.ad}`;
 const description =
   "Kombi bakımı, basınç sorunları, petek temizliği, klima gaz dolumu ve doğalgaz tasarrufu üzerine teknisyenlerimizden pratik ve güncel rehber yazılar.";
 
@@ -34,7 +34,7 @@ export default async function BlogPage() {
       <PageHero
         breadcrumbItems={breadcrumbItems}
         icon={Newspaper}
-        title="Kombi ve Klima Blogu"
+        title="Blog ve Haberler"
         description="Kombi ve klimanızı daha verimli, daha güvenli ve daha uzun ömürlü kullanmanız için teknisyenlerimizden pratik bilgiler."
       />
       <BlogListe yazilar={yazilar} kategoriler={kategoriler} />

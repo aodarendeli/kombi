@@ -19,7 +19,7 @@ export default async function OpengraphImage({
   const { kategori } = await params;
   const k = await getBlogKategorisi(kategori);
   return ogKartiOlustur({
-    baslik: k ? `${k.ad} Yazıları` : "Kombi ve Klima Blogu",
+    baslik: k ? `${k.ad} Yazıları` : "Blog ve Haberler",
     altBaslik: "Blog · Kombi ve klima rehberi",
     gorselYolu: "/images/akilli-termostat.jpg",
   });
